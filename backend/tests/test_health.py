@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.errors import AppError
 from app.main import create_app
+from tests.conftest import make_client
 
 
 def test_health_ok_with_database(client: TestClient) -> None:
@@ -74,7 +75,7 @@ def test_unknown_route_has_error_envelope(client: TestClient) -> None:
 
 
 def test_validation_error_lists_fields() -> None:
-    with TestClient(_app_with_test_routes()) as c:
+    with make_client(_app_with_test_routes()) as c:
         res = c.post("/api/_test/echo", json={"name": "", "guests": 0})
     assert res.status_code == 422
     err = res.json()["error"]
@@ -83,14 +84,14 @@ def test_validation_error_lists_fields() -> None:
 
 
 def test_app_error_keeps_code_and_message() -> None:
-    with TestClient(_app_with_test_routes()) as c:
+    with make_client(_app_with_test_routes()) as c:
         res = c.get("/api/_test/conflict")
     assert res.status_code == 409
     assert res.json()["error"]["code"] == "revision_conflict"
 
 
 def test_unhandled_error_hides_details() -> None:
-    with TestClient(_app_with_test_routes(), raise_server_exceptions=False) as c:
+    with make_client(_app_with_test_routes(), raise_server_exceptions=False) as c:
         res = c.get("/api/_test/boom", headers={"X-Request-ID": "abc123"})
     assert res.status_code == 500
     err = res.json()["error"]

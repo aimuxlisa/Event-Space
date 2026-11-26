@@ -13,6 +13,8 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import get_db
 from app.errors import register_error_handlers
+from app.modules.auth.router import router as auth_router
+from app.security import origin_guard
 
 log = logging.getLogger("eventspace.request")
 
@@ -30,6 +32,9 @@ def create_app() -> FastAPI:
         openapi_url=None if settings.is_production else "/api/openapi.json",
     )
     register_error_handlers(app)
+    # Последний добавленный middleware выполняется первым: origin_guard добавлен раньше,
+    # поэтому работает внутри request_context, и отказ 403 тоже получает X-Request-ID.
+    app.middleware("http")(origin_guard)
 
     @app.middleware("http")
     async def request_context(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
@@ -50,6 +55,7 @@ def create_app() -> FastAPI:
         return response
 
     app.include_router(build_api_router(), prefix="/api")
+    app.include_router(auth_router, prefix="/api")
     return app
 
 

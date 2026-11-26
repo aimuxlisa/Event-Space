@@ -4,6 +4,11 @@ import { SiteLayout } from "./SiteLayout";
 import { RouteErrorPage } from "../pages/ErrorPage";
 import { LandingPage } from "../pages/LandingPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
+import { AccountPage } from "../features/account/AccountPage";
+import { LoginPage } from "../features/auth/LoginPage";
+import { RegisterPage } from "../features/auth/RegisterPage";
+import { ResetPage } from "../features/auth/ResetPage";
+import { GuestOnly, RequireAuth } from "../features/auth/session";
 
 // Витрина компонентов доступна только при разработке (TASKS 2.4) и не попадает в сборку.
 const DevUiPage = import.meta.env.DEV ? lazy(() => import("../pages/DevUiPage")) : null;
@@ -11,6 +16,10 @@ const DevUiPage = import.meta.env.DEV ? lazy(() => import("../pages/DevUiPage"))
 export function buildRoutes(): RouteObject[] {
   const children: RouteObject[] = [
     { index: true, element: <LandingPage /> },
+    { path: "login", element: <GuestOnly><LoginPage /></GuestOnly> },
+    { path: "register", element: <GuestOnly><RegisterPage /></GuestOnly> },
+    { path: "reset", element: <ResetPage /> },
+    { path: "account", element: <RequireAuth><AccountPage /></RequireAuth> },
     { path: "*", element: <NotFoundPage /> },
   ];
   if (DevUiPage) {

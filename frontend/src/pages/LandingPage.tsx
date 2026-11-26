@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useSearchParams } from "react-router";
 import { Box, Footprints, Ruler } from "lucide-react";
 
 /**
@@ -6,8 +7,14 @@ import { Box, Footprints, Ruler } from "lucide-react";
  * и тарифами делается в задаче 11.6 — здесь нет выдуманных цифр и отзывов.
  */
 export function LandingPage() {
+  const [params] = useSearchParams();
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-16 px-4 py-16 md:px-6 md:py-24">
+      {params.get("deleted") === "1" ? (
+        <p role="status" className="rounded-card border border-border bg-surface px-4 py-3 text-base">
+          Аккаунт удалён. Спасибо, что пользовались EventSpace.
+        </p>
+      ) : null}
       <section className="flex max-w-3xl flex-col gap-6">
         <h1 className="text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
           Увидьте оформление до того, как потратите на него деньги
@@ -15,7 +22,7 @@ export function LandingPage() {
         <p className="text-md text-muted md:text-lg">
           Введите размеры двора, зала или комнаты, расставьте столы, цветы и свет — и пройдитесь по готовому пространству от первого лица.
         </p>
-        <p className="text-sm text-muted">Регистрация и редактор появятся на следующих этапах разработки.</p>
+        <p className="text-sm text-muted">Редактор пространств появится на следующих этапах разработки.</p>
       </section>
 
       <section id="how" aria-labelledby="how-title" className="flex flex-col gap-6">

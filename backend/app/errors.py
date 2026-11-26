@@ -25,6 +25,7 @@ class AppError(Exception):
         self.code = code
         self.message = message
         self.fields = fields or {}
+        self.headers: dict[str, str] = {}
 
 
 def error_body(code: str, message: str, fields: dict[str, str] | None = None) -> dict[str, Any]:
@@ -65,7 +66,7 @@ def _field_name(loc: tuple[Any, ...]) -> str:
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:
-        return JSONResponse(error_body(exc.code, exc.message, exc.fields), status_code=exc.status)
+        return JSONResponse(error_body(exc.code, exc.message, exc.fields), status_code=exc.status, headers=exc.headers or None)
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
@@ -79,6 +80,9 @@ def register_error_handlers(app: FastAPI) -> None:
         fields: dict[str, str] = {}
         for err in exc.errors():
             name = _field_name(tuple(err.get("loc", ())))
+            if name.split(".")[-1] == "email" and err.get("type") == "value_error":
+                fields.setdefault(name, "Введите email в формате name@example.com.")
+                continue
             fields.setdefault(name, _VALIDATION_MESSAGES.get(str(err.get("type")), "Некорректное значение."))
         return JSONResponse(error_body("validation_error", "Проверьте введённые данные.", fields), status_code=422)
 

@@ -10,6 +10,7 @@ from collections.abc import Iterator
 import pytest
 from alembic import command
 from alembic.config import Config
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Connection, create_engine
 from sqlalchemy.engine import Engine
@@ -70,6 +71,28 @@ def db(connection: Connection) -> Iterator[Session]:
         session.close()
 
 
+def origin_headers() -> dict[str, str]:
+    """Браузер сайта всегда отправляет Origin; без него изменяющие запросы отклоняются (SPEC §19)."""
+    return {"Origin": get_settings().app_origin}
+
+
+def make_client(app: FastAPI, **kwargs: object) -> TestClient:
+    return TestClient(app, headers=origin_headers(), **kwargs)  # type: ignore[arg-type]
+
+
+@pytest.fixture(autouse=True)
+def _isolate_globals() -> Iterator[None]:
+    """Счётчики лимитов, подменённая почта и обмен кода Google не переходят между тестами."""
+    from app import ratelimit
+    from app.integrations import google_oauth, mailer
+
+    ratelimit.reset_all()
+    yield
+    ratelimit.reset_all()
+    mailer.set_mailer(None)
+    google_oauth.set_exchanger(None)
+
+
 @pytest.fixture
 def client(db: Session) -> Iterator[TestClient]:
     from app.db import get_db
@@ -77,5 +100,5 @@ def client(db: Session) -> Iterator[TestClient]:
 
     app = create_app()
     app.dependency_overrides[get_db] = lambda: db
-    with TestClient(app, raise_server_exceptions=False) as c:
+    with make_client(app, raise_server_exceptions=False) as c:
         yield c

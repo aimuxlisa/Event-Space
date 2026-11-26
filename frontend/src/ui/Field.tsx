@@ -7,7 +7,8 @@ import {
   type ReactNode,
   type SelectHTMLAttributes,
 } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Eye, EyeOff } from "lucide-react";
+import { IconButton } from "./Button";
 import { cn } from "./cn";
 import { checkNumber, formatNumberRu } from "./number";
 
@@ -51,10 +52,12 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   hint?: string;
   error?: string;
   unit?: string;
+  /** Элемент справа внутри поля, например кнопка «показать пароль». */
+  end?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, unit, className, ...rest },
+  { label, hint, error, unit, end, className, ...rest },
   ref,
 ) {
   const id = useId();
@@ -66,7 +69,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? `${id}-msg` : undefined}
-          className={cn(control, error ? "border-danger" : "border-border", unit && "pr-10")}
+          className={cn(control, error ? "border-danger" : "border-border", unit || end ? "pr-11" : null)}
           {...rest}
         />
         {unit ? (
@@ -74,8 +77,30 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             {unit}
           </span>
         ) : null}
+        {end ? <span className="absolute inset-y-0 right-1 flex items-center">{end}</span> : null}
       </div>
     </FieldShell>
+  );
+});
+
+/** Поле пароля с кнопкой «Показать». */
+export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputProps, "type" | "end" | "unit">>(function PasswordInput(props, ref) {
+  const [shown, setShown] = useState(false);
+  return (
+    <Input
+      ref={ref}
+      type={shown ? "text" : "password"}
+      end={
+        <IconButton
+          size="sm"
+          label={shown ? "Скрыть пароль" : "Показать пароль"}
+          aria-pressed={shown}
+          icon={shown ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          onClick={() => setShown((v) => !v)}
+        />
+      }
+      {...props}
+    />
   );
 });
 

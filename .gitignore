@@ -30,3 +30,4 @@ Thumbs.db
 desktop.ini
 .idea/
 *.egg-info/
+frontend/e2e-mail/
