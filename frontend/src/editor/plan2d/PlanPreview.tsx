@@ -2,6 +2,7 @@
  * План пространства на SVG (вид сверху). В опросе — живое превью; на этапе 6 становится основой 2D-редактора.
  * Координаты рисунка — сантиметры модели (viewBox), поэтому подписи и размеры совпадают с данными.
  */
+import type { ReactNode, Ref } from "react";
 import { materialById } from "../../catalog/materials";
 import type { EdgeType, Space } from "../domain/scene";
 import { formatAreaM2, formatLengthM } from "../domain/units";
@@ -17,6 +18,9 @@ export interface PlanPreviewProps {
   showEdgeNumbers?: boolean;
   className?: string;
   title?: string;
+  /** Слой поверх пространства (объекты редактора), координаты — см. */
+  children?: ReactNode;
+  svgRef?: Ref<SVGSVGElement>;
 }
 
 const EDGE_STYLE: Record<EdgeType, { stroke: string; dash?: string; width: number }> = {
@@ -26,7 +30,7 @@ const EDGE_STYLE: Record<EdgeType, { stroke: string; dash?: string; width: numbe
   open: { stroke: "var(--text-muted)", dash: "2 5", width: 0.5 },
 };
 
-export function PlanPreview({ space, highlightEdge = null, badIds, showEdgeNumbers = true, className, title }: PlanPreviewProps) {
+export function PlanPreview({ space, highlightEdge = null, badIds, showEdgeNumbers = true, className, title, children, svgRef }: PlanPreviewProps) {
   const poly = outlineVecs(space);
   const b = bounds(poly);
   const size = Math.max(b.maxX - b.minX, b.maxZ - b.minZ, 100);
@@ -40,6 +44,7 @@ export function PlanPreview({ space, highlightEdge = null, badIds, showEdgeNumbe
 
   return (
     <svg
+      ref={svgRef}
       viewBox={`${b.minX - pad} ${b.minZ - pad} ${b.maxX - b.minX + pad * 2} ${b.maxZ - b.minZ + pad * 2}`}
       className={className}
       role="img"
@@ -123,6 +128,7 @@ export function PlanPreview({ space, highlightEdge = null, badIds, showEdgeNumbe
         ? poly.map((a, i) => {
             const c = poly[(i + 1) % n]!;
             const f = edgeFrame(space, i);
+            if (!(f.length >= 1)) return null; // совпавшие вершины во время ввода точек
             // Подпись снаружи стороны; у вертикальных сторон выравнивается от стены, чтобы не налезать на неё.
             const out: Vec = [-f.inward[0], -f.inward[1]];
             const mid: Vec = [(a[0] + c[0]) / 2 + out[0] * font * 0.9, (a[1] + c[1]) / 2 + out[1] * font * 1.3];
@@ -146,6 +152,7 @@ export function PlanPreview({ space, highlightEdge = null, badIds, showEdgeNumbe
             );
           })
         : null}
+      {children}
     </svg>
   );
 }

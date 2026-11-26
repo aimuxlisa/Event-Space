@@ -19,6 +19,8 @@ export interface ProjectState {
   undo(): void;
   redo(): void;
   markSaved(revision: number): void;
+  /** Время суток меняется без шага отмены (SPEC D-12 примера): правится во всех снимках истории. */
+  setEnvironment(env: SceneDoc["environment"]): void;
 }
 
 export const useProjectStore = create<ProjectState>((set, get) => ({
@@ -43,6 +45,12 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
     if (h) set({ history: redo(h) });
   },
   markSaved: (revision) => set({ baseRevision: revision }),
+  setEnvironment: (environment) => {
+    const h = get().history;
+    if (!h) return;
+    const fix = (e: { doc: SceneDoc; label: string }) => ({ ...e, doc: { ...e.doc, environment } });
+    set({ history: { ...h, present: { ...h.present, environment }, past: h.past.map(fix), future: h.future.map(fix) } });
+  },
 }));
 
 export const selectDoc = (s: ProjectState): SceneDoc | null => s.history?.present ?? null;

@@ -11,8 +11,10 @@ import { ResetPage } from "../features/auth/ResetPage";
 import { GuestOnly, RequireAuth } from "../features/auth/session";
 import { OnboardingPage } from "../features/onboarding/OnboardingPage";
 import { EditSpacePage } from "../features/projects/EditSpacePage";
-import { ProjectPage } from "../features/projects/ProjectPage";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
+
+// Редактор с 3D загружается отдельным файлом.
+const EditorPage = lazy(() => import("../editor/EditorPage"));
 
 // Витрина компонентов доступна только при разработке (TASKS 2.4) и не попадает в сборку.
 const DevUiPage = import.meta.env.DEV ? lazy(() => import("../pages/DevUiPage")) : null;
@@ -26,7 +28,6 @@ export function buildRoutes(): RouteObject[] {
     { path: "account", element: <RequireAuth><AccountPage /></RequireAuth> },
     { path: "projects", element: <RequireAuth><ProjectsPage /></RequireAuth> },
     { path: "onboarding", element: <RequireAuth><OnboardingPage /></RequireAuth> },
-    { path: "editor/:id", element: <RequireAuth><ProjectPage /></RequireAuth> },
     { path: "editor/:id/space", element: <RequireAuth><EditSpacePage /></RequireAuth> },
     { path: "*", element: <NotFoundPage /> },
   ];
@@ -40,7 +41,19 @@ export function buildRoutes(): RouteObject[] {
       ),
     });
   }
-  return [{ element: <SiteLayout />, errorElement: <RouteErrorPage />, children }];
+  // Редактор занимает весь экран — без шапки и подвала сайта.
+  const editor: RouteObject = {
+    path: "editor/:id",
+    errorElement: <RouteErrorPage />,
+    element: (
+      <RequireAuth>
+        <Suspense fallback={<p data-theme="dark" className="min-h-dvh bg-bg p-6 text-muted">Загрузка редактора…</p>}>
+          <EditorPage />
+        </Suspense>
+      </RequireAuth>
+    ),
+  };
+  return [editor, { element: <SiteLayout />, errorElement: <RouteErrorPage />, children }];
 }
 
 export function createAppRouter() {
