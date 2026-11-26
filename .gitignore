@@ -29,3 +29,4 @@ storage/
 Thumbs.db
 desktop.ini
 .idea/
+*.egg-info/
