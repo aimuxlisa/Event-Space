@@ -12,7 +12,17 @@
 
 - Node.js 24, npm 11
 - Python 3.12
-- PostgreSQL (базы `eventspace` и `eventspace_test`)
+- PostgreSQL 18 (базы `eventspace` и `eventspace_test`, пользователь `eventspace`)
 - Chrome или Edge
 
 Секретные ключи хранятся только в `.env` (не попадает в git); образец переменных появится в `.env.example`.
+
+## База данных
+
+PostgreSQL 18 установлен из conda-forge (официальный установщик недоступен из этой сети): программы — `C:\dev\pg`, данные — `C:\dev\pgdata`, слушает только `127.0.0.1:5432`. Это не служба Windows: после перезагрузки компьютера сервер нужно запустить.
+
+```powershell
+.\scripts\db.ps1 start
+```
+
+Остановить — `.\scripts\db.ps1 stop`, проверить — `.\scripts\db.ps1 status`. Пароли лежат в `.env`. Журнал сервера — `C:\dev\pgdata\server.log`.
