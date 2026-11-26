@@ -8,6 +8,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.errors import AppError
+from app.modules.auth.models import User
 from app.modules.projects.models import Project
 from app.modules.projects.scene_schema import SceneDoc
 
@@ -65,6 +66,8 @@ def _check_quota(db: Session, owner_id: uuid.UUID) -> None:
 
 def create(db: Session, owner_id: uuid.UUID, name: str, scene: SceneDoc, event_type: str | None, event_date: date | None) -> Project:
     _check_quota(db, owner_id)
+    # Первый созданный проект завершает опрос после регистрации (PRD FR-06).
+    db.execute(update(User).where(User.id == owner_id, User.onboarding_done.is_(False)).values(onboarding_done=True))
     p = Project(owner_id=owner_id, name=name, scene=_dump(scene), event_type=event_type, event_date=event_date, revision=1, **_derived(scene))
     db.add(p)
     db.flush()

@@ -49,7 +49,7 @@ export function LoginPage() {
       footer={
         <>
           Нет аккаунта?{" "}
-          <Link to={`/register${next !== "/account" ? `?${new URLSearchParams({ next })}` : ""}`} className="font-medium text-accent hover:underline">
+          <Link to={`/register${next !== "/projects" ? `?${new URLSearchParams({ next })}` : ""}`} className="font-medium text-accent hover:underline">
             Зарегистрироваться
           </Link>
         </>

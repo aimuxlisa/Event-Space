@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
-import { ChevronDown, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, FolderOpen, LogOut, UserRound } from "lucide-react";
 import { authApi } from "../api/auth";
 import { useSession } from "../features/auth/session";
 import { Button, cn, Skeleton, useToast } from "../ui";
@@ -115,6 +115,9 @@ function UserMenu({ name }: { name: string }) {
       </button>
       {open ? (
         <div role="menu" className="absolute top-full right-0 z-40 mt-1 w-48 rounded-card border border-border bg-surface p-1 shadow-float">
+          <MenuItem icon={<FolderOpen className="size-4" />} onClick={() => navigate("/projects")}>
+            Мои проекты
+          </MenuItem>
           <MenuItem icon={<UserRound className="size-4" />} onClick={() => navigate("/account")}>
             Кабинет
           </MenuItem>

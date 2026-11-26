@@ -163,7 +163,7 @@ def test_nonce_mismatch_rejected() -> None:
 
 def test_open_redirect_blocked(client: TestClient) -> None:
     res = google_login(client, FakeGoogle(), next_path="//evil.example/steal")
-    assert res.headers["location"] == f"{get_settings().app_url}/account"
+    assert res.headers["location"] == f"{get_settings().app_url}/projects"
 
 
 def test_user_cancelled(client: TestClient) -> None:

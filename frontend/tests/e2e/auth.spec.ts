@@ -15,7 +15,10 @@ async function registerViaUi(page: Page, email: string, name = "Анна Тес�
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Пароль", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Создать аккаунт" }).click();
-  await expect(page).toHaveURL("/account");
+  // Новый пользователь сразу попадает в опрос (PRD FR-06).
+  await expect(page).toHaveURL("/onboarding");
+  await page.goto("/account");
+  await expect(page.getByRole("heading", { name: "Кабинет" })).toBeVisible();
 }
 
 /** Последнее письмо для адреса из папки, куда API браузерных тестов сохраняет почту. */
@@ -100,7 +103,7 @@ test("сброс пароля по ссылке из письма", async ({ pag
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Пароль", { exact: true }).fill("совсем-новый-2");
   await page.getByRole("button", { name: "Войти", exact: true }).click();
-  await expect(page).toHaveURL("/account");
+  await expect(page).toHaveURL("/onboarding");
 
   // Ссылка одноразовая.
   await page.context().clearCookies();
@@ -162,5 +165,5 @@ test("кнопка Google без ключей недоступна и объяс
 test("вошедший пользователь не видит страницу входа", async ({ page }) => {
   await registerViaUi(page, uniqueEmail("guest"));
   await page.goto("/login");
-  await expect(page).toHaveURL("/account");
+  await expect(page).toHaveURL("/onboarding");
 });

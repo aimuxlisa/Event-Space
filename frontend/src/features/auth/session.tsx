@@ -23,7 +23,7 @@ export function useSetSession() {
  * Безопасный внутренний путь для возврата после входа: только «/…», без «//» и обратных слешей
  * (защита от перенаправления на чужой сайт; та же проверка есть на сервере).
  */
-export function safeNext(value: string | null | undefined, fallback = "/account"): string {
+export function safeNext(value: string | null | undefined, fallback = "/projects"): string {
   if (value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") && value.length <= 300) return value;
   return fallback;
 }

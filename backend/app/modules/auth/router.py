@@ -100,7 +100,7 @@ def _safe_next(value: str | None) -> str:
     """Только внутренний путь сайта — защита от перенаправления на чужой сайт."""
     if value and value.startswith("/") and not value.startswith("//") and "\\" not in value and len(value) <= 300:
         return value
-    return "/account"
+    return "/projects"
 
 
 def _login_error(code: str) -> RedirectResponse:
