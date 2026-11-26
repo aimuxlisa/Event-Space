@@ -2,7 +2,7 @@
 
 Веб-платформа для оформления любых пространств и мероприятий в 2D/3D с прогулкой от первого лица. Дипломный проект.
 
-Документация лежит в родительской папке: `PRD.md`, `SPEC.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `TASKS.md`, `TASKS-GUIDE.md`, `TESTING.md`.
+Код лежит здесь, вне OneDrive. Документация — в папке `C:\Users\User\OneDrive\Desktop\DIPLOMA`: `PRD.md`, `SPEC.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `TASKS.md`, `TASKS-GUIDE.md`, `TESTING.md`.
 
 ## Состояние
 
