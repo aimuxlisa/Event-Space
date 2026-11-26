@@ -1,0 +1,31 @@
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Зависимости и сборка
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Загрузки пользователей и локальные данные
+storage/
+*.log
+
+# Система и редакторы
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
