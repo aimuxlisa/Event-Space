@@ -6,7 +6,16 @@
 
 ## Состояние
 
-Этап 1 (окружение). Код frontend и backend появится на этапе 2; команды запуска будут добавлены сюда.
+Этап 2: каркас сайта (React + Vite), API (FastAPI) с `/api/health`, дизайн-система и тесты.
+
+## Структура
+
+```text
+frontend/   сайт и будущий редактор (React, TypeScript, Vite, Tailwind)
+backend/    API (FastAPI, SQLAlchemy, Alembic), тесты pytest
+scripts/    db.ps1, dev.ps1, check.ps1
+docs/       снимки экранов для проверок
+```
 
 ## Требования
 
@@ -26,3 +35,36 @@ PostgreSQL 18 установлен из conda-forge (официальный ус
 ```
 
 Остановить — `.\scripts\db.ps1 stop`, проверить — `.\scripts\db.ps1 status`. Пароли лежат в `.env`. Журнал сервера — `C:\dev\pgdata\server.log`.
+
+## Установка с нуля
+
+1. Скопируйте `.env.example` в `.env` и заполните пароли базы.
+2. Сайт:
+
+```powershell
+cd frontend; npm ci
+```
+
+3. API (виртуальное окружение Python 3.12):
+
+```powershell
+cd backend; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.lock -e ".[dev]"
+```
+
+## Запуск
+
+```powershell
+.\scripts\dev.ps1
+```
+
+Скрипт запускает PostgreSQL, применяет миграции и открывает два окна: API на порту 8000 и сайт на http://localhost:5173. Витрина компонентов (только при разработке) — http://localhost:5173/dev/ui.
+
+## Проверки
+
+```powershell
+.\scripts\check.ps1
+```
+
+Типы, модульные тесты сайта, сборка и тесты API. С ключом `-E2E` добавляются браузерные проверки в установленных Chrome и Edge.
+
+Python запускается в режиме UTF-8 (`PYTHONUTF8=1`, скрипты задают его сами): без него Windows читает русские тексты в кодировке ANSI.

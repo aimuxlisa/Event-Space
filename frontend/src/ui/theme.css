@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Токены дизайна (DESIGN.md §2). Компоненты используют только эти переменные.
+ * Светлая тема — сайт и кабинет; тёмная — редактор, прогулка и просмотр.
+ * Контраст пар проверяется тестом tests/unit/theme.test.ts.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f3f2ef;
+  --border: #e4e2dd;
+  --text: #17181c;
+  --text-muted: #5c606b;
+  --accent: #5b45d6;
+  --accent-text: #ffffff;
+  --success: #1f7a4d;
+  --warning: #8a5b00;
+  --danger: #b3261e;
+  --selection: #5b45d6;
+  --overlay: rgb(23 24 28 / 0.45);
+  --shadow-float: 0 8px 24px rgb(23 24 28 / 0.12), 0 2px 6px rgb(23 24 28 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1f232c;
+  --border: #2c313c;
+  --text: #eceef2;
+  --text-muted: #9ba1ae;
+  --accent: #8b7bff;
+  --accent-text: #0f1115;
+  --success: #4cc38a;
+  --warning: #e5a93d;
+  --danger: #ff6b63;
+  --selection: #8b7bff;
+  --overlay: rgb(0 0 0 / 0.6);
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-selection: var(--selection);
+  --color-overlay: var(--overlay);
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-modal: 16px;
+  --shadow-float: var(--shadow-float);
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+  }
+  [data-theme] {
+    background: var(--bg);
+    color: var(--text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--selection) 30%, transparent);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

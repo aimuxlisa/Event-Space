@@ -1,4 +1,4 @@
-# Управление локальным PostgreSQL (conda-forge, без службы Windows).
+﻿# Управление локальным PostgreSQL (conda-forge, без службы Windows).
 # Использование: .\scripts\db.ps1 start | stop | status
 param([ValidateSet('start','stop','status')][string]$Action = 'status')
 $bin  = 'C:\dev\pg\Library\bin'
