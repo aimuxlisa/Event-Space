@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "space": {
+    "kind": "indoor",
+    "type": "room",
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        "600",
+        0
+      ],
+      [
+        600,
+        300
+      ],
+      [
+        300,
+        300
+      ],
+      [
+        300,
+        500
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "heightCm": 270,
+    "edges": [
+      {
+        "type": "wall",
+        "materialId": null
+      },
+      {
+        "type": "wall",
+        "materialId": null
+      },
+      {
+        "type": "wall",
+        "materialId": null
+      },
+      {
+        "type": "wall",
+        "materialId": null
+      },
+      {
+        "type": "wall",
+        "materialId": null
+      },
+      {
+        "type": "wall",
+        "materialId": null
+      }
+    ],
+    "floor": {
+      "materialId": "laminate_light"
+    },
+    "openings": [],
+    "obstacles": [],
+    "terrain": null
+  },
+  "items": [],
+  "layers": [
+    {
+      "id": "main",
+      "name": "Основной",
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "groups": [],
+  "environment": {
+    "timeOfDay": 0,
+    "preset": "night"
+  },
+  "event": {
+    "guests": null,
+    "seating": "none"
+  }
+}

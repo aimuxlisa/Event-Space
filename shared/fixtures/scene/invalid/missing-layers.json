@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "space": {
+    "kind": "indoor",
+    "type": "banquet_hall",
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        2400,
+        0
+      ],
+      [
+        2400,
+        1600
+      ],
+      [
+        0,
+        1600
+      ]
+    ],
+    "heightCm": 450,
+    "edges": [
+      {
+        "type": "wall",
+        "materialId": "paint_white"
+      },
+      {
+        "type": "wall",
+        "materialId": "paint_white"
+      },
+      {
+        "type": "wall",
+        "materialId": "paint_white"
+      },
+      {
+        "type": "wall",
+        "materialId": "paint_white"
+      }
+    ],
+    "floor": {
+      "materialId": "parquet_oak"
+    },
+    "openings": [
+      {
+        "id": "o1",
+        "kind": "door",
+        "edge": 0,
+        "offsetCm": 300,
+        "widthCm": 180,
+        "heightCm": 250,
+        "sillCm": 0
+      },
+      {
+        "id": "o2",
+        "kind": "window",
+        "edge": 1,
+        "offsetCm": 400,
+        "widthCm": 200,
+        "heightCm": 180,
+        "sillCm": 90
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "b1",
+        "kind": "column",
+        "shape": "round",
+        "xCm": 600,
+        "zCm": 800,
+        "widthCm": 40,
+        "depthCm": 40,
+        "heightCm": null,
+        "rotationDeg": 0
+      }
+    ],
+    "terrain": null
+  },
+  "items": [
+    {
+      "id": "t1",
+      "catalogId": "table_round_8",
+      "assetVersion": 1,
+      "xCm": 900,
+      "zCm": 700,
+      "yCm": 0,
+      "rotationDeg": 0,
+      "scale": 1,
+      "mount": "floor",
+      "supportId": null,
+      "wallEdge": null,
+      "materials": {
+        "cloth": "fabric_blush"
+      },
+      "layerId": "furniture",
+      "groupId": "g1",
+      "light": null,
+      "span": null
+    },
+    {
+      "id": "c1",
+      "catalogId": "chair_banquet",
+      "assetVersion": 1,
+      "xCm": 900,
+      "zCm": 590.5,
+      "yCm": 0,
+      "rotationDeg": 180,
+      "scale": 1,
+      "mount": "floor",
+      "supportId": null,
+      "wallEdge": null,
+      "materials": {},
+      "layerId": "furniture",
+      "groupId": "g1",
+      "light": null,
+      "span": null
+    },
+    {
+      "id": "v1",
+      "catalogId": "vase_small",
+      "assetVersion": 1,
+      "xCm": 900,
+      "zCm": 700,
+      "yCm": 76,
+      "rotationDeg": 0,
+      "scale": 1,
+      "mount": "surface",
+      "supportId": "t1",
+      "wallEdge": null,
+      "materials": {},
+      "layerId": "decor",
+      "groupId": null,
+      "light": null,
+      "span": null
+    },
+    {
+      "id": "w1",
+      "catalogId": "mirror_wall",
+      "assetVersion": 1,
+      "xCm": 2390,
+      "zCm": 800,
+      "yCm": 120,
+      "rotationDeg": 270,
+      "scale": 1,
+      "mount": "wall",
+      "supportId": null,
+      "wallEdge": 1,
+      "materials": {},
+      "layerId": "decor",
+      "groupId": null,
+      "light": null,
+      "span": null
+    },
+    {
+      "id": "l1",
+      "catalogId": "chandelier",
+      "assetVersion": 1,
+      "xCm": 1200,
+      "zCm": 800,
+      "yCm": 330,
+      "rotationDeg": 0,
+      "scale": 1,
+      "mount": "ceiling",
+      "supportId": null,
+      "wallEdge": null,
+      "materials": {},
+      "layerId": "light",
+      "groupId": null,
+      "light": {
+        "on": true,
+        "color": "#FFE2B8",
+        "intensity": 2.5
+      },
+      "span": null
+    },
+    {
+      "id": "r1",
+      "catalogId": "rug_round",
+      "assetVersion": 1,
+      "xCm": 900,
+      "zCm": 700,
+      "yCm": 0,
+      "rotationDeg": 0,
+      "scale": 1,
+      "mount": "covering",
+      "supportId": null,
+      "wallEdge": null,
+      "materials": {},
+      "layerId": "furniture",
+      "groupId": null,
+      "light": null,
+      "span": null
+    },
+    {
+      "id": "s1",
+      "catalogId": "garland_lights",
+      "assetVersion": 1,
+      "xCm": 0,
+      "zCm": 0,
+      "yCm": 0,
+      "rotationDeg": 0,
+      "scale": 1,
+      "mount": "span",
+      "supportId": null,
+      "wallEdge": null,
+      "materials": {},
+      "layerId": "light",
+      "groupId": null,
+      "light": null,
+      "span": {
+        "a": {
+          "kind": "point",
+          "xCm": 10,
+          "zCm": 400,
+          "yCm": 300
+        },
+        "b": {
+          "kind": "item",
+          "itemId": "t1"
+        },
+        "sagCm": 40
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Стол 1"
+    }
+  ],
+  "environment": {
+    "timeOfDay": 19.5,
+    "preset": "evening"
+  },
+  "event": {
+    "guests": 150,
+    "seating": "banquet"
+  }
+}

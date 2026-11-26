@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "space": {
+    "kind": "outdoor",
+    "type": "yard",
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        1500,
+        0
+      ],
+      [
+        1500,
+        1000
+      ],
+      [
+        0,
+        1000
+      ]
+    ],
+    "heightCm": null,
+    "edges": [
+      {
+        "type": "fence",
+        "materialId": "fence_wood"
+      },
+      {
+        "type": "hedge",
+        "materialId": null
+      },
+      {
+        "type": "open",
+        "materialId": null
+      },
+      {
+        "type": "fence",
+        "materialId": "fence_wood"
+      }
+    ],
+    "floor": {
+      "materialId": "grass"
+    },
+    "openings": [
+      {
+        "id": "gate",
+        "kind": "arch",
+        "edge": 0,
+        "offsetCm": 600,
+        "widthCm": 200,
+        "heightCm": 220,
+        "sillCm": 0
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "tree1",
+        "kind": "tree",
+        "shape": "round",
+        "xCm": 300,
+        "zCm": 300,
+        "widthCm": 120,
+        "depthCm": 120,
+        "heightCm": 600,
+        "rotationDeg": 0
+      },
+      {
+        "id": "pool1",
+        "kind": "pool",
+        "shape": "rect",
+        "xCm": 1100,
+        "zCm": 600,
+        "widthCm": 400,
+        "depthCm": 300,
+        "heightCm": null,
+        "rotationDeg": 15.5
+      }
+    ],
+    "terrain": {
+      "stepCm": 100,
+      "heights": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "arch1",
+      "catalogId": "arch_flower",
+      "assetVersion": 1,
+      "xCm": 750,
+      "zCm": 500,
+      "yCm": 0,
+      "rotationDeg": 0,
+      "scale": 1,
+      "mount": "floor",
+      "supportId": null,
+      "wallEdge": null,
+      "materials": {},
+      "layerId": "main",
+      "groupId": null,
+      "light": null,
+      "span": null
+    }
+  ],
+  "layers": [
+    {
+      "id": "main",
+      "name": "Основной",
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "groups": [],
+  "environment": {
+    "timeOfDay": 13,
+    "preset": "day"
+  },
+  "event": {
+    "guests": 40,
+    "seating": "buffet"
+  }
+}
